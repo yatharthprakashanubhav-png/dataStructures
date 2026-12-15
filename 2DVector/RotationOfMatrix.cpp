@@ -31,7 +31,8 @@ void display(vector<vector<int>>& v){
         }
         cout<<endl;
     }
-}int main(){
+}
+int main(){
     int row, col;
     cout<<"Enter row and columns : ";
     cin>>row>>col;
