@@ -1,0 +1,72 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+void setZeroes(vector<vector<int>>& matrix){
+    int m = matrix.size();
+    int n = matrix[0].size();
+    
+    bool firstRow = false;
+    bool firstCol = false;
+
+    for(int j = 0; j < n; j++){
+        if(matrix[0][j] == 0) firstRow = true;
+    }
+
+    for(int i = 0; i < m; i++){
+        if(matrix[i][0] == 0) firstCol = true;
+    }
+
+    for(int i = 1; i < m; i++){
+        for(int j = 1; j < n; j++){
+            if(matrix[i][j] == 0){
+                matrix[i][0] = 0;
+                matrix[0][j] = 0;
+            }
+        }
+    }
+
+    for(int i = 1; i < m; i++){
+        for(int j = 1; j < n; j++){
+            if(matrix[i][0] == 0 || matrix[0][j] == 0){
+                matrix[i][j] = 0;
+            }
+        }
+    }
+
+    if(firstRow){
+        for(int j = 0; j < n; j++){
+            matrix[0][j] = 0;
+        }
+    }
+
+    if(firstCol){
+        for(int i = 0; i < m; i++){
+            matrix[i][0] = 0;
+        }
+    }
+}
+void display(vector<vector<int>>& v){
+    for(int i=0; i<v.size(); i++){
+        for(int j=0; j<v[0].size(); j++){
+            cout<<v[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+}
+int main(){
+    int row, col;
+    cout<<"Enter row and columns : ";
+    cin>>row>>col;
+
+    vector<vector<int>> matrix(row, vector<int> (col));
+
+    for(int i=0; i<row; i++){
+        for(int j=0; j<col; j++){
+            cin>>matrix[i][j];
+        }
+    }
+    setZeroes(matrix);
+    display(matrix);
+    
+    return 0;
+}
