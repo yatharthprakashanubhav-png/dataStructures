@@ -19,4 +19,6 @@ int differenceOfSum(vector<int>& nums) {
 int main(){
     vector<int> arr = {1,22,3,4,5};
     cout<<differenceOfSum(arr);
+
+    return 0;
 }
